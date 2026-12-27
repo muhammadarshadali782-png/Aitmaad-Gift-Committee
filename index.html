@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اعتماد گفٹ کمیٹی</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f5f4;color:#18352d}
+header{background:#075b43;color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:28px}
+header p{margin-bottom:0}
+nav{display:flex;flex-wrap:wrap;justify-content:center;background:#064332}
+nav button{border:0;background:none;color:white;padding:14px 16px;cursor:pointer;font-size:15px}
+nav button:hover{background:#14845e}
+.container{max-width:1000px;margin:22px auto;padding:12px}
+.card{background:white;border-radius:12px;padding:20px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+h2{color:#087451;margin-top:0}
+input,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd8d2;border-radius:7px;font-size:15px}
+.btn{background:#087451;color:white;border:0;padding:12px 20px;border-radius:7px;cursor:pointer;font-size:15px}
+.btn:hover{background:#064332}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:#e6f5ed;padding:18px;text-align:center;border-radius:10px}
+.stat strong{display:block;font-size:25px;color:#087451}
+.page{display:none}
+.page.active{display:block}
+table{width:100%;border-collapse:collapse;min-width:450px}
+th,td{padding:11px;border-bottom:1px solid #ddd;text-align:right}
+th{background:#e6f5ed}
+.tablewrap{overflow-x:auto}
+footer{text-align:center;background:#064332;color:white;padding:18px;margin-top:30px}
+.notice{background:#fff7df;padding:12px;border-radius:8px;line-height:1.8}
+label{display:block}
+</style>
+</head>
+<body>
+
+<header>
+<h1>اعتماد گفٹ کمیٹی</h1>
+<p>اعتماد، شفافیت اور خوشیوں کا سفر</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">ہوم</button>
+<button onclick="showPage('register')">ممبر رجسٹریشن</button>
+<button onclick="showPage('members')">ممبران</button>
+<button onclick="showPage('prizes')">انعامات</button>
+<button onclick="showPage('admin')">ایڈمن ڈیش بورڈ</button>
+</nav>
+
+<div class="container">
+
+<section id="home" class="page active">
+<div class="card">
+<h2>اعتماد گفٹ کمیٹی میں خوش آمدید</h2>
+<p>ہمارا مقصد ممبران کو بہترین سروس، معیاری گفٹس اور شفاف انتظامی نظام فراہم کرنا ہے۔</p>
+<button class="btn" onclick="showPage('register')">ممبر بنیں</button>
+</div>
+<div class="stats">
+<div class="stat">کل ممبران<strong id="totalHome">0</strong></div>
+<div class="stat">درج شدہ انعامات<strong id="totalPrizes">3</strong></div>
+<div class="stat">رجسٹریشن<strong>جاری</strong></div>
+</div>
+<div class="card">
+<h2>ہمارے انعامات</h2>
+<p>🏍️ پہلا انعام: 70cc موٹر سائیکل</p>
+<p>📱 دوسرا انعام: موبائل فون</p>
+<p>🎁 دیگر شرکاء کے لیے گفٹ پیک</p>
+</div>
+<div class="notice">
+پروموشنل انعامی مہم میں داخلہ مفت اور خریداری سے آزاد ہوگا۔ مکمل شرائط اور قانونی منظوری کے بعد ہی مہم شروع کی جائے گی۔
+</div>
+</section>
+
+<section id="register" class="page">
+<div class="card">
+<h2>ممبر رجسٹریشن فارم</h2>
+<form id="memberForm">
+<label>ممبر کا مکمل نام</label>
+<input id="name" required placeholder="اپنا نام لکھیں">
+<label>موبائل نمبر</label>
+<input id="phone" required type="tel" placeholder="03XXXXXXXXX">
+<label>شہر</label>
+<input id="city" required placeholder="اپنا شہر لکھیں">
+<label>ای میل (اختیاری)</label>
+<input id="email" type="email" placeholder="Email">
+<label><input type="checkbox" id="consent" required style="width:auto"> میں اپنی معلومات محفوظ کرنے کی اجازت دیتا/دیتی ہوں۔</label>
+<br>
+<button class="btn" type="submit">رجسٹریشن مکمل کریں</button>
+</form>
+<p id="message"></p>
+</div>
+</section>
+
+<section id="members" class="page">
+<div class="card">
+<h2>ممبران کی فہرست</h2>
+<input id="search" placeholder="نام یا موبائل نمبر تلاش کریں" oninput="renderMembers()">
+<div class="tablewrap">
+<table>
+<thead><tr><th>نمبر</th><th>نام</th><th>موبائل</th><th>شہر</th></tr></thead>
+<tbody id="memberRows"></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section id="prizes" class="page">
+<div class="card">
+<h2>انعامات کی تفصیل</h2>
+<div class="stat">پہلا انعام<strong>70cc موٹر سائیکل</strong></div>
+<br>
+<div class="stat">دوسرا انعام<strong>موبائل فون</strong></div>
+<br>
+<div class="stat">دیگر تحائف<strong>گفٹ پیک</strong></div>
+<p class="notice">یہ انعامات مجوزہ ہیں۔ قرعہ اندازی یا کسی انعامی مہم کا آغاز قانونی منظوری، شفاف قواعد اور مفت داخلے کے انتظام کے بعد ہوگا۔</p>
+</div>
+</section>
+
+<section id="admin" class="page">
+<div class="card">
+<h2>ایڈمن ڈیش بورڈ</h2>
+<p>یہ ابتدائی انتظامی ڈیمو ہے، حقیقی محفوظ ایڈمن لاگ اِن ابھی شامل نہیں۔</p>
+<div class="stats">
+<div class="stat">کل ممبران<strong id="adminTotal">0</strong></div>
+<div class="stat">انعامات<strong>3</strong></div>
+</div>
+<br>
+<button class="btn" onclick="exportData()">ممبران کا ریکارڈ ڈاؤن لوڈ کریں</button>
+<button class="btn" onclick="showPage('members')">ممبران دیکھیں</button>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 اعتماد گفٹ کمیٹی</p>
+<p>شفافیت ہمارا اصول ہے</p>
+</footer>
+
+<script>
+let members=JSON.parse(localStorage.getItem('aitmaadMembers')||'[]');
+
+function showPage(id){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+updateStats();
+if(id==='members')renderMembers();
+}
+
+document.getElementById('memberForm').addEventListener('submit',function(e){
+e.preventDefault();
+let member={
+id:Date.now(),
+name:document.getElementById('name').value.trim(),
+phone:document.getElementById('phone').value.trim(),
+city:document.getElementById('city').value.trim(),
+email:document.getElementById('email').value.trim()
+};
+members.push(member);
+localStorage.setItem('aitmaadMembers',JSON.stringify(members));
+document.getElementById('message').textContent='رجسٹریشن کامیابی سے محفوظ ہوگئی!';
+this.reset();
+updateStats();
+});
+
+function renderMembers(){
+let q=document.getElementById('search').value.toLowerCase();
+let filtered=members.filter(m=>
+m.name.toLowerCase().includes(q)||m.phone.includes(q)
+);
+document.getElementById('memberRows').innerHTML=filtered.map((m,i)=>
+`<tr><td>${i+1}</td><td>${escapeHTML(m.name)}</td><td>${escapeHTML(m.phone)}</td><td>${escapeHTML(m.city)}</td></tr>`
+).join('');
+}
+function escapeHTML(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function updateStats(){
+document.getElementById('totalHome').textContent=members.length;
+document.getElementById('adminTotal').textContent=members.length;
+}
+function exportData(){
+let csv='Name,Phone,City,Email\n'+members.map(m=>
+[m.name,m.phone,m.city,m.email].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')
+).join('\n');
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));
+a.download='aitmaad-members.csv';
+a.click();
+URL.revokeObjectURL(a.href);
+}
+updateStats();
+</script>
+</body>
+</html>
